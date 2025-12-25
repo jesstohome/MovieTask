@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" type="text/css" href="./common.css" />
+    <link rel="stylesheet" type="text/css" href="./index.css" />
+  </head>
+  <body>
+    <div class="page flex-col">
+      <div class="main1 flex-col">
+        <div class="mod1 flex-col">
+          <div class="section2 flex-row">
+            <div class="mod15 flex-col"></div>
+            <span class="word1">金蚂蚁首页</span>
+            <span class="word2" onclick="changeLang()">简体中文</span>
+            <div id="lang">
+              <div class="langItem langItem1 active" onclick="changeCH()">简体中文</div>
+              <div class="langItem langItem2" onclick="changeEN()">English</div>
+            </div>
+            <div class="box4 flex-col"></div>
+          </div>
+        </div>
+        <div class="mod2 flex-col">
+          <div class="outer1 flex-row justify-between">
+            <div class="group1 flex-col justify-between">
+              <span class="word3">金蚂蚁平台合作多个大型商城</span>
+              <div class="layer1 flex-row justify-between">
+                <div class="layer2 flex-col justify-between">
+                  <div class="mod3">
+                    <span class="txt1">每天为商家完成</span>
+                    <span class="word4">2000</span>
+                    <span class="word5">万-</span>
+                    <span class="word6">3000</span>
+                    <span class="info1">万订单</span>
+                  </div>
+                  <div class="mod4 flex-row justify-between">
+                    <div class="box5 flex-col">
+                      <div class="mod5 flex-col"></div>
+                    </div>
+                    <div class="box6 flex-col">
+                      <img
+                        class="img1"
+                        referrerpolicy="no-referrer"
+                        src="./img/SketchPngfe53400fe4d3750e0cb3080cbc00f016cc74b25548ef8b1f4b7d5323444f2870.png"
+                      />
+                    </div>
+                  </div>
+                </div>
+                <div class="layer3 flex-col"></div>
+              </div>
+            </div>
+            <div class="group2 flex-col">
+              <div class="main2 flex-col"></div>
+              <div class="main3 flex-col">
+                <div class="block1 flex-col">
+                  <div class="mod6 flex-col">
+                    <div class="section1 flex-col"></div>
+                  </div>
+                  <div class="mod7 flex-col"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mod8">
+          <span class="paragraph1">
+            邀请各界人数合作
+            <br />
+          </span>
+          <span class="txt2">合作商城</span>
+        </div>
+        <div class="mod9 flex-row justify-between">
+          <div class="main4 flex-col"><div class="bd1 flex-col"></div></div>
+          <div class="main5 flex-col">
+            <div class="mod10 flex-col"></div>
+            <div class="mod11 flex-col"></div>
+          </div>
+          <div class="main6 flex-col">
+            <img
+              class="pic1"
+              referrerpolicy="no-referrer"
+              src="./img/SketchPng7278c2baac271b45368f0106ab42216e385e1a086608e1cd816fcb693aab704c.png"
+            />
+          </div>
+          <div class="main7 flex-col"><div class="wrap1 flex-col"></div></div>
+          <div class="main8 flex-col">
+            <img
+              class="pic2"
+              referrerpolicy="no-referrer"
+              src="./img/SketchPng148208fac7b8c80accf767eef0fcc4a2e16d41e098eb0374f94f72fdcfe0114c.png"
+            />
+          </div>
+          <div class="main9 flex-col"><div class="main10 flex-col"></div></div>
+        </div>
+        <div class="mod12 flex-col">
+          <div class="wrap2 flex-row">
+            <div class="ImageText1 flex-col">
+              <div class="mod13 flex-row justify-between">
+                <div class="layer4 flex-col"></div>
+                <div class="TextGroup1 flex-col">
+                  <span class="txt3">https://www.jinmayi.com</span>
+                </div>
+              </div>
+            </div>
+            <div class="ImageText2 flex-col">
+              <div class="mod14 flex-row justify-between">
+                <div class="outer2 flex-col"></div>
+                <div class="TextGroup2 flex-col">
+                  <span class="txt4">https://www.website.com</span>
+                </div>
+              </div>
+            </div>
+            <span class="txt5">
+              ©&nbsp;2022&nbsp;JinMaYi,&nbsp;All&nbsp;Rights&nbsp;Reserved
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+  <script src="./jq.js"></script>
+  <script>
+    function changeLang() {
+      $('#lang').show()
+    }
+    function changeCH() {
+
+      $('.langItem1').addClass('active').siblings().removeClass("active")
+      $('.word2').text('简体中文')
+      $('#lang').hide()
+      $('.word1').text("金蚂蚁首页")
+      $('.word3').text("金蚂蚁平台合作多个大型商城")
+      $('.txt1').text("每天为商家完成")
+      $('.word5').text("万-")
+      $('.info1').text("万订单")
+      $('.paragraph1').text("邀请各界人数合作")
+      $('.txt2').text("合作商城")
+    }
+    function changeEN() {
+      $('.langItem2').addClass('active').siblings().removeClass("active")
+      $('.word2').text('English')
+      $('#lang').hide()
+      $('.word1').text("Golden ant home page")
+      $('.word3').text("Golden ant platform cooperates with several large shopping malls")
+      $('.txt1').text("Completed daily for merchants")
+      $('.word5').text("ten thousand -")
+      $('.info1').text("ten thousand orders")
+      $('.paragraph1').text("Invite people from all walks of life to cooperate")
+      $('.txt2').text("Cooperative mall")
+    }
+  </script>
+</html>

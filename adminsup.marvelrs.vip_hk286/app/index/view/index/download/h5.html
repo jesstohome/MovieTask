@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" >
+  <title>Download App</title>
+</head>
+<body>
+<div class="page">
+  <div class="title">
+
+    <div class="titleIcon">
+
+    </div>
+    <div class="titleCon">
+      Download App
+    </div>
+    <div class="titleIcon">
+
+    </div>
+  </div>
+
+  <div class="conWrap">
+    <div class="conOne">
+      <img class="conOneImg" src="{:sysconfig('site', 'logo_image')}" alt="">
+      <div class="conOneText">
+        {:sysconfig('site', 'logo_title')}
+      </div>
+      <div class="conOneText2">
+        {:sysconfig('site', 'site_version')}
+      </div>
+    </div>
+
+    <div class="conOne2">
+      <img class="conOneImg2" src="{$qrcode}" alt="">
+      <!-- 扫描二维码下载 -->
+    </div>
+  </div>
+
+  <div class="btnWrap">
+      <a href="{$download.android_download_url|default=''}"><img class="btn" src="__STATIC__/index/download/b1.png" alt=""></a>
+      <a href="{$download.ios_download_url|default=''}"><img class="btn" src="__STATIC__/index/download/b2.png" alt=""></a>
+  </div>
+
+</div>
+
+</body>
+</html>
+<style>
+  *{
+    margin: 0;
+    padding: 0;
+
+  }
+  .page{
+    width: 100vw;
+    min-height: 100vh;
+    position: relative;
+    background-image: url(/static/index/download/bg.png);
+    background-size: 100%;
+  }
+  .title{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100vw;
+    box-sizing: border-box;
+    padding:10vw 4vw 0;
+    font-size: 4vw;
+    font-family: PingFangSC-Medium, PingFang SC;
+    font-weight: 500;
+    color: #FFFFFF;
+  }
+  .titleIcon{
+    width: 5.33vw;
+    height: 5.33vw;
+  }
+  .conWrap{
+    margin: 13vh auto 0;
+
+  }
+  .conOne{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+  }
+  .conOneImg{
+    width:24vw;
+    height: 24vw;
+
+  }
+  .conOneText{
+    padding-top: 2.5vh;
+    font-size: 4.5vw;
+    font-family: PingFangSC-Medium, PingFang SC;
+    font-weight: 500;
+    color: #FFFFFF;
+
+  }
+  .conOneText2{
+    font-size: 4vw;
+    font-family: PingFangSC-Regular, PingFang SC;
+    font-weight: 400;
+    color: #999999;
+    padding-top: 0.6vh;
+  }
+  .conOne2{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 8vh;
+  }
+  .conOneImg2{
+    width: 30vw;
+    height: 30vw;
+    border-radius: 10px ;
+  }
+  .btnWrap{
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width:100vw;
+    height: 26vw;
+    box-sizing: border-box;
+    padding:3vw 4.3vw;
+    display: flex;
+    justify-content: space-between;
+    background: #1A1D26;
+    box-shadow: 0px -12px 43px 0px rgba(0,0,0,0.05);
+
+  }
+  .btn{
+    width: 43.7vw;
+    height: 13vw;
+  }
+</style>

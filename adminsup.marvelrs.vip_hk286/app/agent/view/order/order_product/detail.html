@@ -1,0 +1,116 @@
+<div class="layuimini-container">
+    <form id="app-form" class="layui-form layuimini-form">
+
+        <div class="layui-form-item">
+            <label class="layui-form-label">订单号：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.order_sn|default=''}</div>
+            </div>
+            <label class="layui-form-label">订单状态：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.status_text|default=''}</div>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">用户名称：</label>
+            <div class="layui-input-inline">
+                <img class="layui-nav-img" src="{$row.user.avatar}" data-image="" onerror="this.src='/static/agent/images/upload-icons/file.png';this.onerror=null" width="50" height="50" style="float: left;">
+                <div class="layui-form-mid">{$row.user.nickname|default=''}</div>
+            </div>
+
+            <label class="layui-form-label">邀请人：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.puser.nickname|default=''}</div>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">订单金额：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.order_price|default=''}</div>
+            </div>
+            <label class="layui-form-label">支付金额：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.pay_price|default=''}</div>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">产品名称：</label>
+            <div class="layui-input-inline">
+                <div class="layui-input-inline">
+                    <img class="" src="{$row.product_image|default=''}" data-image="" onerror="this.src='/static/agent/images/upload-icons/file.png';this.onerror=null" width="50" height="50" style="float: left;width: 60px;height: 60px;margin-right: 10px;border-radius: 5%;">
+                    <div class="layui-form-mid">{$row.product_title|default=''}</div>
+                </div>
+            </div>
+            <label class="layui-form-label">参与活动：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{:$row.activity_id ? '是' : '否'}</div>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">开始时间：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.start_date|default=''}</div>
+            </div>
+            <label class="layui-form-label">结束时间：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.end_date|default=''}</div>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">支付方式：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.paytype_text|default=''}</div>
+            </div>
+            <label class="layui-form-label">支付时间：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{:date('Y-m-d H:i:s', $row.pay_time)}</div>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">第三方订单号：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.trade_no|default=''}</div>
+            </div>
+            <label class="layui-form-label">周期：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.total_days|default=''}天</div>
+            </div>
+        </div>
+        <div class="layui-form-item {if condition='empty($row.cityinfo) && empty($row.address)'} hide {/if}">
+            <label class="layui-form-label">结算方式：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.settle_type_text|default=''}</div>
+            </div>
+            <label class="layui-form-label">已运行时间：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.run_days|default=''}天</div>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">日收益：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.day_earn|default=''}</div>
+            </div>
+            <label class="layui-form-label">月份红：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.month_earn|default=''}</div>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">总收益：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.total_earn|default=''}</div>
+            </div>
+            <label class="layui-form-label">已领取收益：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.taked_earn|default=''}</div>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">创建时间：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.create_time|default=''}</div>
+            </div>
+        </div>
+    </form>
+</div>

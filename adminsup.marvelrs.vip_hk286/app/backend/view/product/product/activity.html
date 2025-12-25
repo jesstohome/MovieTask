@@ -1,0 +1,103 @@
+<div class="layuimini-container">
+    <form id="app-form" class="layui-form layuimini-form">
+        
+        <div class="layui-form-item">
+            <label class="layui-form-label">产品名称</label>
+            <div class="layui-input-block">
+                <div class="layui-form-mid">{$row.title|default=''}</div>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">会员日收益</label>
+            <div class="layui-input-block" style="width: 60%;">
+                <table class="layui-table" lay-even="" lay-skin="row">
+                    <colgroup>
+                        <col width="100">
+                        <col width="200">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th style="text-align: center;">VIP等级</th>
+                            <th style="text-align: center;">日收益</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="text-align: center;">VIP1</td>
+                            <td>
+                                <div class="layui-input-inline">
+                                    <input type="number" name="vip1_day_earn" class="layui-input" lay-verify="required" step="0.01" placeholder="请输入VIP1的日收益" value="{$activity.vip1_day_earn|default=''}">
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: center;">VIP2</td>
+                            <td>
+                                <div class="layui-input-inline">
+                                    <input type="number" name="vip2_day_earn" class="layui-input" lay-verify="required" step="0.01" placeholder="请输入VIP2的日收益" value="{$activity.vip2_day_earn|default=''}">
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: center;">VIP3</td>
+                            <td>
+                                <div class="layui-input-inline">
+                                    <input type="number" name="vip3_day_earn" class="layui-input" lay-verify="required" step="0.01" placeholder="请输入VIP3的日收益" value="{$activity.vip3_day_earn|default=''}">
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: center;">VIP4</td>
+                            <td>
+                                <div class="layui-input-inline">
+                                    <input type="number" name="vip4_day_earn" class="layui-input" lay-verify="required" step="0.01" placeholder="请输入VIP4的日收益" value="{$activity.vip4_day_earn|default=''}">
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: center;">VIP5</td>
+                            <td>
+                                <div class="layui-input-inline">
+                                    <input type="number" name="vip5_day_earn" class="layui-input" lay-verify="required" step="0.01" placeholder="请输入VIP5的日收益" value="{$activity.vip5_day_earn|default=''}">
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">库存</label>
+            <div class="layui-input-block">
+                <input type="number" name="stock" class="layui-input" lay-verify="required" placeholder="请输入库存" value="{$activity.stock|default=''}">
+                <tip>填写库存，-99表示不限制。</tip>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">限购数量</label>
+            <div class="layui-input-block">
+                <input type="number" name="limit_nums" class="layui-input" lay-verify="required" placeholder="请输入限购数量" value="{$activity.limit_nums|default=''}">
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">出售时间(周*)</label>
+            <div class="layui-input-block">
+                <input type="number" name="sale_week" class="layui-input" lay-verify="required" placeholder="请输入出售时间(如：1=周一)" value="{$activity.sale_week|default=''}">
+                <tip>填写出售时间1~7，如：1=周一</tip>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">状态</label>
+            <div class="layui-input-block">
+                <input type="radio" name="status" value="1" title="上架" {eq name="$activity.status" value="1"} checked {/eq} />
+                <input type="radio" name="status" value="0" title="下架" {eq name="$activity.status" value="0"} checked {/eq} />
+            </div>
+        </div>
+        <div class="hr-line"></div>
+        <div class="layui-form-item text-center">
+            <button type="submit" class="layui-btn layui-btn-normal layui-btn-sm" lay-submit>确认</button>
+            <button type="reset" class="layui-btn layui-btn-primary layui-btn-sm">重置</button>
+        </div>
+
+    </form>
+</div>

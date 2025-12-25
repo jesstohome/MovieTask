@@ -1,0 +1,103 @@
+<form id="app-form" class="layui-form layuimini-form">
+
+    <div class="layui-form">
+        <div class="layui-form-item">
+            <div class="layui-inline">
+                <label class="layui-form-label">抢单时间</label>
+                <div class="layui-inline">
+                    <div class="layui-input-inline">
+                        <input type="text" name="start_order_time" class="layui-input" lay-verify="required" placeholder="请输入抢单开始时间" value="{:sysconfig('order','start_order_time')}">
+                    </div>
+                    <div class="layui-form-mid">-</div>
+                    <div class="layui-input-inline">
+                        <input type="text" name="end_order_time" class="layui-input" lay-verify="required" placeholder="请输入抢单结束时间" value="{:sysconfig('order','end_order_time')}">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="layui-form">
+        <div class="layui-form-item">
+            <div class="layui-inline">
+                <label class="layui-form-label">根据余额匹配范围</label>
+                <div class="layui-inline">
+                    <div class="layui-input-inline">
+                        <input type="number" name="amount_order_min" class="layui-input" lay-verify="required" step="0.1" placeholder="请输入匹配最小金额" value="{:sysconfig('order','amount_order_min')}">
+                        <tip>匹配时，用户余额乘这两个值的百分比，即为匹配价格范围。</tip>
+                    </div>
+                    <div class="layui-form-mid">-</div>
+                    <div class="layui-input-inline">
+                        <input type="number" name="amount_order_max" class="layui-input" lay-verify="required" step="0.1" placeholder="请输入匹配最大金额" value="{:sysconfig('order','amount_order_max')}">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="layui-form-item">
+        <label class="layui-form-label">抢单页面公告</label>
+        <div class="layui-input-block">
+            <table class="layui-table" lay-even="" lay-skin="row">
+                <colgroup>
+                    <col width="100">
+                    <col width="200">
+                </colgroup>
+                <thead>
+                    <tr>
+                        <th style="text-align: center;">语言</th>
+                        <th style="text-align: center;">公告内容</th>
+                    </tr>
+                </thead>
+                <tbody>
+<!--                完成訂單即可賺取佣金，立即返還本金-->
+                    {php} $langList = sysconfig('order', 'order_notice') ? json_decode(sysconfig('order', 'order_notice'), true) : []; {/php}
+                    {foreach :config('lang.language_list') as $k=>$v}
+                        <tr>
+                            <td style="text-align: center;">
+                                {$v|default=''}
+                            </td>
+                            <td style="text-align: left;">
+                                <div class="">
+                                    <input type="text" name="order_notice[{$k}]" class="layui-input" placeholder="请输入{$v}公告内容" value="{$langList[$k]|default=''}">
+                                </div>
+                            </td>
+                        </tr>
+                    {/foreach}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="layui-form-item">
+        <label class="layui-form-label">订单来源列表</label>
+        <div class="layui-input-block">
+            <textarea name="address_sources" class="layui-textarea" placeholder="请输入订单来源" rows="5">{:sysconfig('order','address_sources')}</textarea>
+            <tip>填写订单来源,每行为一条。</tip>
+        </div>
+    </div>
+    <div class="layui-form-item">
+        <label class="layui-form-label">收货人列表</label>
+        <div class="layui-input-block">
+            <textarea name="address_names" class="layui-textarea" placeholder="请输入收货人列表" rows="5">{:sysconfig('order','address_names')}</textarea>
+            <tip>填写收货人列表,每行为一条。</tip>
+        </div>
+    </div>
+    <div class="layui-form-item">
+        <label class="layui-form-label">联系方式列表</label>
+        <div class="layui-input-block">
+            <textarea name="address_phones" class="layui-textarea" placeholder="请输入联系方式列表" rows="5">{:sysconfig('order','address_phones')}</textarea>
+            <tip>填写联系方式列表,每行为一条。</tip>
+        </div>
+    </div>
+    <div class="layui-form-item">
+        <label class="layui-form-label">收货地址列表</label>
+        <div class="layui-input-block">
+            <textarea name="address_address" class="layui-textarea" placeholder="请输入收货地址列表" rows="5">{:sysconfig('order','address_address')}</textarea>
+            <tip>填写收货地址列表,每行为一条。</tip>
+        </div>
+    </div>
+    <div class="hr-line"></div>
+    <div class="layui-form-item text-center">
+        <button type="submit" class="layui-btn layui-btn-normal layui-btn-sm" lay-submit="system.config/save" data-refresh="false">确认</button>
+        <button type="reset" class="layui-btn layui-btn-primary layui-btn-sm">重置</button>
+    </div>
+
+</form>

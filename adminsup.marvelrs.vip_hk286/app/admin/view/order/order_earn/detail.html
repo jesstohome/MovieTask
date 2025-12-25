@@ -1,0 +1,102 @@
+<div class="layuimini-container">
+    <form id="app-form" class="layui-form layuimini-form">
+
+        <div class="layui-form-item">
+            <label class="layui-form-label">订单号：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.order_sn|default=''}</div>
+            </div>
+            <label class="layui-form-label">订单状态：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.status_text|default=''}</div>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">代理：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.agent.name|default=''}</div>
+            </div>
+            <label class="layui-form-label">会员等级：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">LV{$row.level|default=''}</div>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">订单金额：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.order_price|default=''}</div>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">佣金收益：</label>
+            <div class="layui-input-block">
+                <table class="layui-table">
+                    <colgroup>
+                        <col width="150">
+                        <col width="200">
+                        <col>
+                        <col>
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th style="text-align: center"></th>
+                            <th style="text-align: center">会员名称</th>
+                            <th style="text-align: center">佣金比例</th>
+                            <th style="text-align: center">佣金金额</th>
+                        </tr>
+                    </thead>
+                    <tbody style="text-align: center">
+                        <tr>
+                            <td>下单会员</td>
+                            <td>
+                                <img class="layui-nav-img" src="{$row.user.avatar|default=''}" data-image="" onerror="this.src='/static/admin/images/upload-icons/file.png';this.onerror=null" width="50" height="50" style="float: left;">
+                                <div class="layui-form-mid">{$row.user.nickname|default=''}</div>                            </td>
+                            <td>{$row.earn_rate|default='0.00'}</td>
+                            <td>{$row.order_earn|default='0.00'}</td>
+                        </tr>
+                        <tr>
+                            <td>上级邀请人</td>
+                            <td>
+                                <img class="layui-nav-img" src="{$row.puser.avatar|default=''}" data-image="" onerror="this.src='/static/admin/images/upload-icons/file.png';this.onerror=null" width="50" height="50" style="float: left;">
+                                <div class="layui-form-mid">{$row.puser.nickname|default=''}</div>                            </td>
+                            <td>{$row.earn_rate1|default='0.00'}</td>
+                            <td>{$row.order_earn1|default='0.00'}</td>
+                        </tr>
+                        <tr>
+                            <td>上上级邀请人</td>
+                            <td>
+                                <img class="layui-nav-img" src="{$row.ppuser.avatar|default=''}" data-image="" onerror="this.src='/static/admin/images/upload-icons/file.png';this.onerror=null" width="50" height="50" style="float: left;">
+                                <div class="layui-form-mid">{$row.ppuser.nickname|default=''}</div>                            </td>
+                            <td>{$row.earn_rate2|default='0.00'}</td>
+                            <td>{$row.order_earn2|default='0.00'}</td>
+                        </tr>
+                        <tr>
+                            <td>上上上级邀请人</td>
+                            <td>
+                                <img class="layui-nav-img" src="{$row.pppuser.avatar|default=''}" data-image="" onerror="this.src='/static/admin/images/upload-icons/file.png';this.onerror=null" width="50" height="50" style="float: left;">
+                                <div class="layui-form-mid">{$row.pppuser.nickname|default=''}</div>                            </td>
+                            <td>{$row.earn_rate3|default='0.00'}</td>
+                            <td>{$row.order_earn3|default='0.00'}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">完成时间：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{:date('Y-m-d H:i:s', $row.finish_time)}</div>
+            </div>
+            <label class="layui-form-label">创建时间：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.create_time|default=''}</div>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">备注信息：</label>
+            <div class="layui-input-block">
+                <div class="layui-form-mid">{$row.memo|default=''}</div>
+            </div>
+        </div>
+    </form>
+</div>

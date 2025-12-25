@@ -1,0 +1,20 @@
+<div class="layuimini-container">
+    <blockquote class="layui-elem-quote layui-text">
+        <ul>
+            <li>
+                今日充值金额：{$topup['today']|default='0.00'} | 本月充值金额：{$topup['month']|default='0.00'} | 总充值金额：{$topup['total']|default='0.00'}
+            </li>
+            <li>
+                今日提现金额：{$cash['today']|default='0.00'} | 本月提现金额：{$cash['month']|default='0.00'} | 总提现金额：{$cash['total']|default='0.00'}
+            </li>
+        </ul>
+    </blockquote>
+    <div class="layuimini-main">
+        <table id="currentTable" class="layui-table layui-hide"
+               data-auth-add="{:auth('user.user_money_log/add')}"
+               data-auth-edit="{:auth('user.user_money_log/edit')}"
+               data-auth-delete="{:auth('user.user_money_log/delete')}"
+               lay-filter="currentTable">
+        </table>
+    </div>
+</div>

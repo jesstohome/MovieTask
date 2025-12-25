@@ -1,0 +1,35 @@
+<div class="layuimini-container">
+    <form id="app-form" class="layui-form layuimini-form">
+
+<!--        <div class="layui-form-item">-->
+<!--            <label class="layui-form-label">注册URL：</label>-->
+<!--            <div class="layui-input-inline">-->
+<!--                <img class="layui-nav-img" src="{$row.avatar}" data-image="" onerror="this.src='/static/admin/images/upload-icons/file.png';this.onerror=null" width="50" height="50" style="float: left;">-->
+<!--                <div class="layui-form-mid">{$row.nickname|default=''}</div>-->
+<!--            </div>-->
+<!--            <label class="layui-form-label">用户名：</label>-->
+<!--            <div class="layui-input-inline">-->
+<!--                <div class="layui-form-mid">{$row.username|default=''}</div>-->
+<!--            </div>-->
+<!--        </div>-->
+        <div class="layui-form-item">
+            <label class="layui-form-label">注册URL</label>
+            <div class="layui-input-block">
+                <div class="layui-form-mid">{$row.linkurl|default=''}</div>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">当前状态：</label>
+            <div class="layui-input-block">
+                <div class="layui-form-mid">{if $row.recomno_status == 1}可以注册{else if/}禁止注册{/if}</div>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">二维码访问：</label>
+            <div class="layui-input-block">
+                <img src="{$row.qrcode}" data-image="" onerror="this.src='/static/admin/images/upload-icons/image.png';this.onerror=null">
+            </div>
+        </div>
+
+    </form>
+</div>

@@ -1,0 +1,180 @@
+{__NOLAYOUT__}
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <title>{:sysconfig('site','site_name')}-登录</title>
+
+        <!-- Themify icons -->
+        <link rel="stylesheet" href="__STATIC__/backend/css/themify-icons.css" type="text/css">
+
+        <!-- Main style file -->
+        <link rel="stylesheet" href="__STATIC__/backend/css/app.min.css" type="text/css">
+
+        <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
+        <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+        <![endif]-->
+        <script>
+            if (window.top !== window.self) {
+                window.top.location = window.location;
+            }
+        </script>
+
+    </head>
+    <body class="auth">
+        <!-- begin::preloader-->
+        <div class="preloader">
+            <div class="preloader-icon"></div>
+        </div>
+        <!-- end::preloader -->
+        <div class="form-wrapper">
+            <div class="container">
+                <div class="card">
+                    <div class="row g-0">
+                        <div class="col">
+                            <div class="row">
+                                <div class="col-md-10 offset-md-1">
+                                    <div class="d-block d-lg-none text-center text-lg-start">
+                                        <img width="120" src="__STATIC__/backend/picture/logo.svg" alt="logo">
+                                    </div>
+                                    <div class="my-5 text-center text-lg-start">
+                                        <h1 class="display-8">Sign In</h1>
+                                        <p class="text-muted">Sign in to Vetra to continue</p>
+                                    </div>
+                                    <form class="mb-5">
+                                        <div class="mb-3">
+                                            <input type="text" class="form-control" name="username" placeholder="Enter email" autofocus="" required="">
+                                        </div>
+                                        <div class="mb-3">
+                                            <input type="password" class="form-control" name="password" placeholder="Enter password" required="">
+                                        </div>
+                                        {if $captcha == 1}
+                                        <div class="mb-3">
+                                            <input type="text" class="form-control" name="captcha" placeholder="Enter captcha" required="" maxlength="4" style="width: 58%;display: unset;">
+                                            <img id="refreshCaptcha" class="validateImg"  src="{:url('login/captcha')}" onclick="this.src='{:url(\'login/captcha\')}?seed='+Math.random()" style="width: 42%;float: right;">
+                                        </div>
+                                        {/if}
+                                        <div class="text-center text-lg-start">
+<!--                                            <p class="small">Can't access your account? <a href="#">Reset your password now</a>.</p>-->
+<!--                                            <button class="btn btn-primary">Sign In</button>-->
+                                            <input type="hidden" name="keep_login" value="0">
+                                            <p class="small text-danger" id="errorMsg"></p>
+                                            <button class="btn btn-primary" id="login">
+                                                Login
+                                                <div class="spinner-border text-light visually-hidden" role="status" id="loading">
+                                                    <span class="visually-hidden">Loading...</span>
+                                                </div>
+                                            </button>
+                                        </div>
+                                    </form>
+                                    <div class="social-links justify-content-center d-lg-none">
+                                        <a href="#">
+                                            <i class="ti-google bg-google"></i> Sign in with Google
+                                        </a>
+                                        <a href="#">
+                                            <i class="ti-facebook bg-facebook"></i> Sign in with Facebook
+                                        </a>
+                                    </div>
+                                    <p class="text-center d-block d-lg-none mt-5 mt-lg-0">
+                                        Don't have an account? <a href="#">Sign up</a>.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col d-none d-lg-flex border-start align-items-center justify-content-between flex-column text-center">
+                            <div class="logo">
+                                <img width="120" src="__STATIC__/backend/picture/logo.svg" alt="logo">
+                            </div>
+                            <div>
+                                <h3 class="fw-bold">Welcome to Vetra!</h3>
+                                <p class="lead my-5">If you don't have an account, would you like to register right now?</p>
+                                <a href="#" class="btn btn-primary">Sign Up</a>
+                            </div>
+                            <ul class="list-inline">
+                                <li class="list-inline-item">
+                                    <a href="#">Privacy Policy</a>
+                                </li>
+                                <li class="list-inline-item">
+                                    <a href="#">Terms & Conditions</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bundle scripts -->
+        <script src="__STATIC__/plugs/bootstrap/bundle.js"></script>
+        <!-- Prism -->
+        <script src="__STATIC__/plugs/bootstrap/prism.js"></script>
+        <!-- Main Javascript file -->
+        <script src="__STATIC__/plugs/bootstrap/app.min.js"></script>
+        <!-- Jquery scripts -->
+        <script src="__STATIC__/plugs/jquery-3.4.1/jquery-3.4.1.min.js"></script>
+
+        <script>
+            $(document).ready(function() {
+                $("#login").click(function () {
+                    if ($("input[name='username']").val().trim() == "") {
+                        swal({
+                            title: "错误",
+                            text: "请输入用户名",
+                            type: "warning"
+                        });
+                        return false;
+                    }
+                    if ($("input[name='password']").val().trim() == "") {
+                        swal({
+                            title: "错误",
+                            text: "请输入密码",
+                            type: "warning"
+                        });
+                        return false;
+                    }
+                    if ({$captcha} == 1 && $("input[name='captcha']").val().trim() == "") {
+                        swal({
+                            title: "错误",
+                            text: "请输入验证码",
+                            type: "warning"
+                        });
+                        return false;
+                    }
+                    $.ajax({
+                        url: "{:url('login/index')}",
+                        dataType: "json",
+                        type: 'post',
+                        data: $("form").serialize(),
+                        beforeSend:function(){
+                            $('#loading').removeClass('visually-hidden');
+                        },
+                        success: function (data) {
+                            if (data.code == 1) {
+                                setTimeout(function () {
+                                    window.location.href = "{:url('index/index')}";
+                                }, 800);
+                            } else {
+                                $('#loading').addClass('visually-hidden');
+                                $('#errorMsg').text(data.msg);
+                            }
+                        },
+                        error: function () {
+                            $('#loading').addClass('visually-hidden');
+                            $('#errorMsg').text('登录失败');
+                        }
+                    });
+                    return false;
+                });
+            });
+
+            $(document).keyup(function(event){
+                if(event.keyCode ==13){
+                    $(".login").trigger("click");
+                }
+            });
+        </script>
+    </body>
+</html>

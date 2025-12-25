@@ -1,0 +1,3 @@
+{"time":"2025-04-27 02:45:50","type":"error","msg":"[0]controller not exists:.env[/www/wwwroot/adminsup.marvelrs.vip/vendor/topthink/framework/src/think/route/dispatch/Url.php:62]","traceId":"5e1958368d67605cc4ce852d8661ffb4"}
+{"time":"2025-04-27 22:11:37","type":"error","msg":"[0]controller not exists:.git[/www/wwwroot/adminsup.marvelrs.vip/vendor/topthink/framework/src/think/route/dispatch/Url.php:62]","traceId":"7829d191998766c798440dee524ca308"}
+{"time":"2025-04-27 22:11:42","type":"error","msg":"[0]controller not exists:.env[/www/wwwroot/adminsup.marvelrs.vip/vendor/topthink/framework/src/think/route/dispatch/Url.php:62]","traceId":"770f3ca7ea37fea3a854a60777d21c81"}

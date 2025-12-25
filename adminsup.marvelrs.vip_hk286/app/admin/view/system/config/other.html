@@ -1,0 +1,83 @@
+<form id="app-form" class="layui-form layuimini-form">
+
+<!--    <div class="layui-form-item">-->
+<!--        <label class="layui-form-label">IP黑名单</label>-->
+<!--        <div class="layui-input-block">-->
+<!--            <textarea name="ip_black" class="layui-textarea" placeholder="请输入ip黑名单，多个请用“|”隔开" rows="5">{:sysconfig('site','ip_black')}</textarea>-->
+<!--            <tip>IP黑名单，多个请用“|”隔开。</tip>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--    <div class="layui-form-item">-->
+<!--        <label class="layui-form-label">首页公告</label>-->
+<!--        <div class="layui-input-block">-->
+<!--            <textarea name="index_notice" class="layui-textarea" placeholder="请输入首页公告" rows="5">{:sysconfig('site','index_notice')}</textarea>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--    <div class="layui-form-item"> <label class="layui-form-label">注册短信验证</label>-->
+<!--        <div class="layui-input-block">-->
+<!--            <input type="radio" name="register_code" value="1" title="开启" {eq name=":sysconfig('site','register_code')" value="1"} checked="" {/eq} >-->
+<!--            <input type="radio" name="register_code" value="0" title="关闭" {eq name=":sysconfig('site','register_code')" value="0"} checked="" {/eq} >-->
+<!--        </div>-->
+<!--    </div>-->
+<!--    <div class="layui-form-item">-->
+<!--        <label class="layui-form-label">短信模板</label>-->
+<!--        <div class="layui-input-block">-->
+<!--            <table class="layui-table" lay-even="" lay-skin="row">-->
+<!--                <colgroup>-->
+<!--                    <col width="100">-->
+<!--                    <col width="200">-->
+<!--                </colgroup>-->
+<!--                <thead>-->
+<!--                <tr>-->
+<!--                    <th style="text-align: center;">语言</th>-->
+<!--                    <th style="text-align: center;">模板内容</th>-->
+<!--                </tr>-->
+<!--                </thead>-->
+<!--                <tbody>-->
+<!--                &lt;!&ndash;                完成訂單即可賺取佣金，立即返還本金&ndash;&gt;-->
+<!--                {php} $langList = sysconfig('other', 'sms_template') ? json_decode(sysconfig('other', 'sms_template'), true) : []; {/php}-->
+<!--                {foreach :config('lang.language_list') as $k=>$v}-->
+<!--                {in name="$k" value="zh,en,kka,ru"}-->
+<!--                <tr>-->
+<!--                    <td style="text-align: center;">-->
+<!--                        {$v|default=''}-->
+<!--                    </td>-->
+<!--                    <td style="text-align: left;">-->
+<!--                        <div class="">-->
+<!--                            <textarea name="sms_template[{$k}]" class="layui-textarea" placeholder="请输入{$v}短信模板内容" rows="2" style="min-height: 50px;">{$langList[$k]|default=''}</textarea>-->
+<!--                        </div>-->
+<!--                    </td>-->
+<!--                </tr>-->
+<!--                {/in}-->
+<!--                {/foreach}-->
+<!--                </tbody>-->
+<!--            </table>-->
+<!--            <tip>短信模板中{code}将被替换为验证码。</tip>-->
+<!--        </div>-->
+<!--    </div>-->
+    <div class="layui-form-item">
+        <label class="layui-form-label">安卓APP</label>
+        <div class="layui-input-block layuimini-upload">
+            <input name="android_downurl" class="layui-input layui-col-xs6" lay-verify="required" placeholder="请上传LOGO图标" value="{:sysconfig('site','android_downurl')}">
+            <div class="layuimini-upload-btn">
+                <span><a class="layui-btn" data-upload="android_downurl" data-upload-number="one" data-upload-exts="apk"><i class="fa fa-upload"></i> 上传</a></span>
+            </div>
+        </div>
+    </div>
+    <div class="layui-form-item">
+        <label class="layui-form-label">苹果APP</label>
+        <div class="layui-input-block layuimini-upload">
+            <input name="ios_downurl" class="layui-input layui-col-xs6" lay-verify="required" placeholder="请上传LOGO图标" value="{:sysconfig('site','ios_downurl')}">
+            <div class="layuimini-upload-btn">
+                <span><a class="layui-btn" data-upload="ios_downurl" data-upload-number="one" data-upload-exts="mobileconfig"><i class="fa fa-upload"></i> 上传</a></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="hr-line"></div>
+    <div class="layui-form-item text-center">
+        <button type="submit" class="layui-btn layui-btn-normal layui-btn-sm" lay-submit="system.config/save" data-refresh="false">确认</button>
+        <button type="reset" class="layui-btn layui-btn-primary layui-btn-sm">重置</button>
+    </div>
+
+</form>

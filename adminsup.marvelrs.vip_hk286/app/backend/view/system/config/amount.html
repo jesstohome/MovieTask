@@ -1,0 +1,87 @@
+<form id="app-form" class="layui-form layuimini-form">
+
+    <div class="layui-form-item">
+        <label class="layui-form-label">邀请好友收益</label>
+        <div class="layui-input-inline">
+            <input type="number" name="recom_earn" class="layui-input" lay-verify="required" step="0.1" placeholder="请输入邀请好友收益" value="{:sysconfig('amount','recom_earn')}">
+        </div>
+        <label class="layui-form-label">双倍收益邀请人数</label>
+        <div class="layui-input-inline">
+            <input type="number" name="double_earn_nums" class="layui-input" lay-verify="required" step="0.1" placeholder="请输入双倍收益邀请人数" value="{:sysconfig('amount','double_earn_nums')}">
+        </div>
+    </div>
+    <div class="layui-form-item">
+        <label class="layui-form-label">一级佣金比例(%)</label>
+        <div class="layui-input-inline">
+            <input type="number" name="commission_rate1" class="layui-input" lay-verify="required" step="0.1" placeholder="请输入一级佣金收益比例" value="{:sysconfig('amount','commission_rate1')}">
+        </div>
+        <label class="layui-form-label">二级佣金比例(%)</label>
+        <div class="layui-input-inline">
+            <input type="number" name="commission_rate2" class="layui-input" lay-verify="required" step="0.1" placeholder="请输入二级佣金收益比例" value="{:sysconfig('amount','commission_rate2')}">
+        </div>
+        <label class="layui-form-label">三级佣金比例(%)</label>
+        <div class="layui-input-inline">
+            <input type="number" name="commission_rate3" class="layui-input" lay-verify="required" step="0.1" placeholder="请输入三级佣金收益比例" value="{:sysconfig('amount','commission_rate3')}">
+        </div>
+    </div>
+<!--    <div class="layui-form-item">-->
+<!--        <label class="layui-form-label">二级佣金比例(%)</label>-->
+<!--        <div class="layui-input-block">-->
+<!--            <input type="number" name="commission_rate2" class="layui-input" lay-verify="required" step="0.1" placeholder="请输入二级佣金收益比例" value="{:sysconfig('amount','commission_rate2')}">-->
+<!--        </div>-->
+<!--    </div>-->
+<!--    <div class="layui-form-item">-->
+<!--        <label class="layui-form-label">三级佣金比例(%)</label>-->
+<!--        <div class="layui-input-block">-->
+<!--            <input type="number" name="commission_rate3" class="layui-input" lay-verify="required" step="0.1" placeholder="请输入三级佣金收益比例" value="{:sysconfig('amount','commission_rate3')}">-->
+<!--        </div>-->
+<!--    </div>-->
+    <div class="layui-form-item">
+        <label class="layui-form-label">充值金额1</label>
+        <div class="layui-input-inline">
+            <input type="number" name="topup_amount1" class="layui-input" lay-verify="required" placeholder="请输入每日提现次数" value="{:sysconfig('amount','topup_amount1')}">
+        </div>
+        <label class="layui-form-label">奖励1(%)</label>
+        <div class="layui-input-inline">
+            <input type="number" name="topup_award1" class="layui-input" lay-verify="required" placeholder="请输入每日提现次数" value="{:sysconfig('amount','topup_award1')}">
+        </div>
+    </div>
+    <div class="layui-form-item">
+        <label class="layui-form-label">充值金额2</label>
+        <div class="layui-input-inline">
+            <input type="number" name="topup_amount2" class="layui-input" lay-verify="required" placeholder="请输入每日提现次数" value="{:sysconfig('amount','topup_amount2')}">
+        </div>
+        <label class="layui-form-label">奖励2(%)</label>
+        <div class="layui-input-inline">
+            <input type="number" name="topup_award2" class="layui-input" lay-verify="required" placeholder="请输入每日提现次数" value="{:sysconfig('amount','topup_award2')}">
+        </div>
+    </div>
+    <div class="layui-form-item">
+        <label class="layui-form-label">每日提现次数</label>
+        <div class="layui-input-block">
+            <input type="number" name="every_cash_nums" class="layui-input" lay-verify="required" placeholder="请输入每日提现次数" value="{:sysconfig('amount','every_cash_nums')}">
+            <tip>填写每日提现次数。</tip>
+        </div>
+    </div>
+    <div class="layui-form-item">
+        <label class="layui-form-label">提现时间</label>
+        <div class="layui-input-block">
+            <input type="text" name="every_cash_time" class="layui-input" lay-verify="required" placeholder="请选择每日提现时间" value="{:sysconfig('amount','every_cash_time')}">
+            <tip>选择提现时间。</tip>
+        </div>
+    </div>
+    <div class="layui-form-item">
+        <label class="layui-form-label">提现手续费(%)</label>
+        <div class="layui-input-block">
+            <input type="number" name="cash_fee" class="layui-input" lay-verify="required" step="0.1" placeholder="请输入提现手续费" value="{:sysconfig('amount','cash_fee')}">
+            <tip>填写提现手续费。</tip>
+        </div>
+    </div>
+
+    <div class="hr-line"></div>
+    <div class="layui-form-item text-center">
+        <button type="submit" class="layui-btn layui-btn-normal layui-btn-sm" lay-submit="system.config/save" data-refresh="false">确认</button>
+        <button type="reset" class="layui-btn layui-btn-primary layui-btn-sm">重置</button>
+    </div>
+
+</form>

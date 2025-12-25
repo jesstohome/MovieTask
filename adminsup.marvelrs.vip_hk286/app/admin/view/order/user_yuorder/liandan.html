@@ -1,0 +1,44 @@
+<div class="layuimini-container">
+    <form id="app-form" class="layui-form layuimini-form">
+        <div class="layui-form-item">
+            <label class="layui-form-label">佣金比例(为0时使用会员等级佣金比例)</label>
+            <div class="layui-input-block">
+                <input type="number" name="yongjin_rate" class="layui-input" lay-verify="required" value="0">
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">商品选择</label>
+            <div class="layui-input-block">
+                <button type="button" class="layui-btn layui-btn-fluid" id="goods">选择商品</button>
+                <table class="layui-table" lay-even="" lay-skin="row">
+                    <colgroup>
+                        <col width="100">
+                        <col width="100">
+                        <col width="180">
+                        <col width="100">
+                        <col width="80">
+                    </colgroup>
+                    <thead>
+                    <tr>
+                        <th>商品图片</th>
+                        <th>商品价格</th>
+                        <th>商品数量</th>
+                        <th>排序</th>
+                        <th>操作</th>
+                    </tr>
+                    </thead>
+                    <tbody id="goods-list">
+                        
+                    </tbody>
+                    <input type="hidden" name="id" id="goodNums" value="{$id}">
+                </table>
+            </div>
+        </div>
+        <div class="hr-line"></div>
+        <div class="layui-form-item text-center">
+            <button type="submit" class="layui-btn layui-btn-normal layui-btn-sm" lay-submit>确认</button>
+            <button type="reset" class="layui-btn layui-btn-primary layui-btn-sm">重置</button>
+        </div>
+
+    </form>
+</div>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>{:sysconfig('site','site_name')}</title>
+    <link rel="icon" href="{:sysconfig('site', 'site_ico')}">
+    <!-- Google fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com/">
+    <link href="__STATIC__/backend/css/css2.css" rel="stylesheet">
+    <!-- Bootstrap icons -->
+    <link rel="stylesheet" href="__STATIC__/backend/css/bootstrap-icons.min.css" type="text/css">
+    <!-- Bootstrap Docs -->
+    <link rel="stylesheet" href="__STATIC__/backend/css/bootstrap-docs.css" type="text/css">
+    <!-- Slick -->
+    <link rel="stylesheet" href="__STATIC__/backend/css/slick.css" type="text/css">
+    <!-- Main style file -->
+    <link rel="stylesheet" href="__STATIC__/backend/css/app.min.css" type="text/css">
+
+    <script>
+        window.CONFIG = {
+            ADMIN: "{$adminModuleName|default='admin'}",
+            CONTROLLER_JS_PATH: "{$thisControllerJsPath|default=''}",
+            ACTION: "{$thisAction|default=''}",
+            AUTOLOAD_JS: "{$autoloadJs|default='false'}",
+            IS_SUPER_ADMIN: "{$isSuperAdmin|default='false'}",
+            VERSION: "{$version|default='1.0.0'}",
+            CSRF_TOKEN: "{:token()}",
+        };
+        var require = {
+            config: {:json_encode($config)}
+        };
+    </script>
+    <!--[if lt IE 9]>
+    <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
+    <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Bundle scripts -->
+    <script src="__STATIC__/plugs/bootstrap/bundle.js"></script>
+    <!-- Apex chart -->
+    <script src="__STATIC__/plugs/bootstrap/apexcharts.min.js"></script>
+    <!-- Slick -->
+    <script src="__STATIC__/plugs/bootstrap/slick.min.js"></script>
+    <!-- Examples -->
+    <script src="__STATIC__/plugs/bootstrap/dashboard.js"></script>
+    <!-- Main Javascript file -->
+    <script src="__STATIC__/plugs/bootstrap/app.min.js"></script>
+</head>
+<body>
+{__CONTENT__}
+</body>
+</html>

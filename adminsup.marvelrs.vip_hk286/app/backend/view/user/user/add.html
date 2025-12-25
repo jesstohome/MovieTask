@@ -1,0 +1,105 @@
+<div class="layuimini-container">
+    <form id="app-form" class="layui-form layuimini-form">
+        
+        <div class="layui-form-item">
+            <label class="layui-form-label">会员分组</label>
+            <div class="layui-input-block">
+                <input type="text" name="group_id" class="layui-input"  placeholder="请输入会员分组" value="">
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">用户名</label>
+            <div class="layui-input-block">
+                <input type="text" name="username" class="layui-input" lay-verify="required" placeholder="请输入用户名" value="">
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">昵称</label>
+            <div class="layui-input-block">
+                <input type="text" name="nickname" class="layui-input" lay-verify="required" placeholder="请输入昵称" value="">
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label required">头像</label>
+            <div class="layui-input-block layuimini-upload">
+                <input name="avatar" class="layui-input layui-col-xs6"   placeholder="请上传头像" value="">
+                <div class="layuimini-upload-btn">
+                    <span><a class="layui-btn" data-upload="avatar" data-upload-number="one" data-upload-exts="png|jpg|ico|jpeg" data-upload-icon="image"><i class="fa fa-upload"></i> 上传</a></span>
+                    <span><a class="layui-btn layui-btn-normal" id="select_avatar" data-upload-select="avatar" data-upload-number="one" data-upload-mimetype="image/*"><i class="fa fa-list"></i> 选择</a></span>
+                </div>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">手机号</label>
+            <div class="layui-input-block">
+                <input type="text" name="mobile" class="layui-input"  placeholder="请输入手机号" value="">
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">密码</label>
+            <div class="layui-input-block">
+                <input type="text" name="password" class="layui-input" lay-verify="required" placeholder="请输入密码" value="">
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">密码盐</label>
+            <div class="layui-input-block">
+                <input type="text" name="salt" class="layui-input" lay-verify="required" placeholder="请输入密码盐" value="">
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">OpenId</label>
+            <div class="layui-input-block">
+                <input type="text" name="openid" class="layui-input"  placeholder="请输入OpenId" value="">
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">第三方登录信息</label>
+            <div class="layui-input-block">
+                <input type="text" name="third_info" class="layui-input"  placeholder="请输入第三方登录信息" value="">
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">余额</label>
+            <div class="layui-input-block">
+                <input type="text" name="amount" class="layui-input" lay-verify="required" placeholder="请输入余额" value="">
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">积分</label>
+            <div class="layui-input-block">
+                <input type="text" name="score" class="layui-input" lay-verify="required" placeholder="请输入积分" value="">
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">注册时间</label>
+            <div class="layui-input-block">
+                <input type="text" name="jointime" class="layui-input" lay-verify="required" placeholder="请输入注册时间" value="">
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">注册IP</label>
+            <div class="layui-input-block">
+                <input type="text" name="joinip" class="layui-input"  placeholder="请输入注册IP" value="">
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">登录时间</label>
+            <div class="layui-input-block">
+                <input type="text" name="logintime" class="layui-input"  placeholder="请输入登录时间" value="">
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">登录IP</label>
+            <div class="layui-input-block">
+                <input type="text" name="loginip" class="layui-input"  placeholder="请输入登录IP" value="">
+            </div>
+        </div>
+        <div class="hr-line"></div>
+        <div class="layui-form-item text-center">
+            <button type="submit" class="layui-btn layui-btn-normal layui-btn-sm" lay-submit>确认</button>
+            <button type="reset" class="layui-btn layui-btn-primary layui-btn-sm">重置</button>
+        </div>
+
+    </form>
+</div>

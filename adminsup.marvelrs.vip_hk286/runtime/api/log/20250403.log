@@ -1,0 +1,1 @@
+{"time":"2025-04-03 22:59:04","type":"error","msg":"[0]controller not exists:app\\api\\controller\\v5\\Trade[/www/wwwroot/adminsup.marvelrs.vip/vendor/topthink/framework/src/think/route/dispatch/Controller.php:76]","traceId":"49bcf1b7f72d8ddf4dbda2b5acc10e10"}

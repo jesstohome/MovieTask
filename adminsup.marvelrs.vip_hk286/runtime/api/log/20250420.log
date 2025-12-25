@@ -1,0 +1,2 @@
+{"time":"2025-04-20 07:42:54","type":"error","msg":"[0]controller not exists:app\\api\\controller\\v5\\Trade[/www/wwwroot/adminsup.marvelrs.vip/vendor/topthink/framework/src/think/route/dispatch/Controller.php:76]","traceId":"e497335d1ab44ef72abd9154347011d5"}
+{"time":"2025-04-20 12:17:30","type":"error","msg":"[0]controller not exists:app\\api\\controller\\Session[/www/wwwroot/adminsup.marvelrs.vip/vendor/topthink/framework/src/think/route/dispatch/Controller.php:76]","traceId":"1c772c657e58afc86e3cc3b3c6d329ff"}

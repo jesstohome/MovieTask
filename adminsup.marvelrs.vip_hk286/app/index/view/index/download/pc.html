@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" >
+  <title>Download App</title>
+</head>
+<body>
+<div class="pageWrap">
+  <div class="page">
+    <div class="title">
+      <div class="titleCon">
+        Download App
+      </div>
+    </div>
+
+    <div class="conWrap">
+      <div class="conOne">
+        <img class="conOneImg" src="{:sysconfig('site', 'logo_image')}" alt="">
+        <div class="conOneText">
+          {:sysconfig('site', 'logo_title')}
+        </div>
+        <div class="conOneText2">
+          {:sysconfig('site', 'site_version')}
+        </div>
+      </div>
+
+      <div class="conOne2">
+        <img class="conOneImg2" src="{$qrcode}" alt="">
+        <!-- 扫描二维码下载 -->
+      </div>
+    </div>
+
+    <div class="btnWrap">
+      <a href="{$download.android_download_url|default=''}"><img class="btn" src="__STATIC__/index/download/b1.png" alt=""></a>
+      <a href="{$download.ios_download_url|default=''}"><img class="btn" src="__STATIC__/index/download/b2.png" alt=""></a>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
+<script>
+  const baseSize = 16
+  // 设置 rem 函数
+  function setRem () {
+    // 当前页面宽度相对于 1920宽的缩放比例，可根据自己需要修改。
+    const scale = 1300 / 1920
+    document.documentElement.style.fontSize = baseSize * Math.min(scale, 2) + 'px'
+
+
+  }
+  // 初始化
+  setRem()
+  // 改变窗口大小时重新设置 rem
+  window.onresize = function () {
+    setRem()
+  }
+
+
+
+</script>
+<style>
+  *{
+    margin: 0;
+    padding: 0;
+  }
+  .pageWrap{
+    width: 100vw;
+    margin:  0 auto;
+    max-width: 1300px;
+  }
+  .page{
+    width: 30%;
+    min-width: 400px;
+    min-height: 100vh;
+    position: relative;
+    background-image: url(/static/index/download/bg.png);
+    background-size: 100%;
+    margin: 0 auto;
+  }
+  .title{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px 0;
+    font-size: 2rem;
+    font-family: PingFangSC-Medium, PingFang SC;
+    font-weight: 500;
+    color: #FFFFFF;
+  }
+  .titleIcon{
+    width: 11.25rem;
+    height: 11.25rem;
+  }
+  .conWrap{
+    margin: 2vh auto 0;
+
+  }
+  .conOne{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 30%;
+  }
+  .conOneImg{
+    width:11.25rem;
+    height: 11.25rem;
+    border-radius: 10px;
+  }
+  .conOneText{
+    padding-top: 2.5rem;
+    font-size: 2rem;
+    font-family: PingFangSC-Medium, PingFang SC;
+    font-weight: 500;
+    color: #FFFFFF;
+
+  }
+  .conOneText2{
+    font-size: 1.75rem;
+    font-family: PingFangSC-Regular, PingFang SC;
+    font-weight: 400;
+    color: #999999;
+    padding-top: 0.625rem;
+  }
+  .conOne2{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 5vh;
+  }
+  .conOneImg2{
+    width: 13.75rem;
+    height: 13.75rem;
+    border-radius: 10px ;
+  }
+  .btnWrap{
+    position: absolute;
+    bottom: 0;
+    min-width: 400px;
+    height: 13rem;
+    box-sizing: border-box;
+    padding:1.25rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    background: #1A1D26;
+    box-shadow: 0px 0.75rem 2.6875rem 0px rgba(0,0,0,0.05);
+  }
+  .btn{
+
+    width: 90%;
+    height: 6.5rem;
+  }
+</style>

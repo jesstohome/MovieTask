@@ -1,0 +1,146 @@
+<div class="layuimini-container">
+    <form id="app-form" class="layui-form layuimini-form">
+
+        <div class="layui-form-item">
+            <label class="layui-form-label">昵称：</label>
+            <div class="layui-input-inline">
+                <img class="layui-nav-img" src="{$row.avatar}" data-image="" onerror="this.src='/static/admin/images/upload-icons/file.png';this.onerror=null" width="50" height="50" style="float: left;">
+                <div class="layui-form-mid">{$row.nickname|default=''}</div>
+            </div>
+            <label class="layui-form-label">用户名：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.username|default=''}</div>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">手机号：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.mobile|default=''}</div>
+            </div>
+            <label class="layui-form-label">会员等级：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">LV{$row.level|default=''}</div>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">所属代理：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.agent.name|default=''}</div>
+            </div>
+            <label class="layui-form-label">状态：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{:$row.status == 'normal' ? '正常' : '禁用'}</div>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">余额详情</label>
+            <div class="layui-input-block" style="width: 60%;">
+                <table class="layui-table" lay-even="" lay-skin="row">
+                    <colgroup>
+                        <col width="100">
+                        <col width="200">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th style="text-align: center;">资金种类</th>
+                            <th style="text-align: center;">数量</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="text-align: center;">
+                            <td style="text-align: center;">当前余额</td>
+                            <td>
+                                {$row.money|default='0.00'}
+                            </td>
+                        </tr>
+<!--                        <tr style="text-align: center;">-->
+<!--                            <td>可提现余额</td>-->
+<!--                            <td>-->
+<!--                                {$row.valid_money|default='0.00'}-->
+<!--                            </td>-->
+<!--                        </tr>-->
+                        <tr style="text-align: center;">
+                            <td>推广收入</td>
+                            <td>
+                                {$row.recom_money|default='0.00'}
+                            </td>
+                        </tr>
+                        <tr style="text-align: center;">
+                            <td>完成订单金额</td>
+                            <td>
+                                {$row.order_money|default='0.00'}
+                            </td>
+                        </tr>
+                        <tr style="text-align: center;">
+                            <td>一级佣金收益</td>
+                            <td>
+                                {$row.commission1|default='0.00'}
+                            </td>
+                        </tr>
+                        <tr style="text-align: center;">
+                            <td>二级佣金收益</td>
+                            <td>
+                                {$row.commission2|default='0.00'}
+                            </td>
+                        </tr>
+                        <tr style="text-align: center;">
+                            <td>三级佣金收益</td>
+                            <td>
+                                {$row.commission3|default='0.00'}
+                            </td>
+                        </tr>
+                        <tr style="text-align: center;">
+                            <td>充值总额</td>
+                            <td>
+                                {$row.topup_money|default='0.00'}
+                            </td>
+                        </tr>
+                        <tr style="text-align: center;">
+                            <td>提现总额</td>
+                            <td>
+                                {$row.cash_money|default='0.00'}
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+<!--        <div class="layui-form-item">-->
+<!--            <label class="layui-form-label">积分：</label>-->
+<!--            <div class="layui-input-block">-->
+<!--                <div class="layui-form-mid">{$row.score|default=''}</div>-->
+<!--            </div>-->
+<!--        </div>-->
+        <div class="layui-form-item">
+            <label class="layui-form-label">邀请码：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.recomno|default=''}（已邀请：{$row.recom_nums|default='0'}人）</div>
+            </div>
+            <label class="layui-form-label">邀请人：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.puser.nickname|default='无'}</div>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">注册时间：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.join_time|default=''}</div>
+            </div>
+            <label class="layui-form-label">注册IP：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.joinip|default=''}</div>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">最近登录时间：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.login_time}</div>
+            </div>
+            <label class="layui-form-label">最近登录IP：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.loginip|default=''}</div>
+            </div>
+        </div>
+
+    </form>
+</div>

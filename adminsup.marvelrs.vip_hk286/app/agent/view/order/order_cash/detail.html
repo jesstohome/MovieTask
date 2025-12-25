@@ -1,0 +1,156 @@
+<div class="layuimini-container">
+    <form id="app-form" class="layui-form layuimini-form">
+
+        <div class="layui-form-item">
+            <label class="layui-form-label">订单号：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.order_sn|default=''}</div>
+            </div>
+            <label class="layui-form-label">订单状态：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.status_text|default=''}</div>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">用户名称：</label>
+            <div class="layui-input-inline">
+                <img class="layui-nav-img" src="{$row.user.avatar}" data-image="" onerror="this.src='/static/agent/images/upload-icons/file.png';this.onerror=null" width="50" height="50" style="float: left;">
+                <div class="layui-form-mid">{$row.user.nickname|default=''}</div>
+            </div>
+            <label class="layui-form-label">邀请人：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.puser.nickname|default=''}</div>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">提现金额：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.cash_price|default=''}</div>
+            </div>
+            <label class="layui-form-label">到账金额：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.get_price|default=''}</div>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">提现手续费：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.cash_fee|default=''}</div>
+            </div>
+            <label class="layui-form-label">申请时间：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.create_time|default=''}</div>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">开户行：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.bank|default=''}</div>
+            </div>
+            <label class="layui-form-label">开户人：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.name|default=''}</div>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">银行卡号：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.account|default=''}</div>
+            </div>
+            <label class="layui-form-label">预留手机号：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.mobile|default=''}</div>
+            </div>
+        </div>
+        <div class="layui-form-item {if condition='empty($row.cityinfo) && empty($row.address)'} hide {/if}">
+<!--            <label class="layui-form-label">开户城市：</label>-->
+<!--            <div class="layui-input-inline">-->
+<!--                <div class="layui-form-mid">{$row.cityinfo|default=''}</div>-->
+<!--            </div>-->
+            <label class="layui-form-label">支行名称：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.address|default=''}</div>
+            </div>
+            <label class="layui-form-label">CPF：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.cpf|default=''}</div>
+            </div>
+        </div>
+        {notempty name="$row.trans_status" value="true"}
+        <div class="layui-form-item">
+            <label class="layui-form-label">转账状态：</label>
+            <div class="layui-input-block">
+                <div class="layui-form-mid">{$row.trans_status_text|default=''}</div>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">第三方订单号：</label>
+            <div class="layui-input-block">
+                <div class="layui-form-mid">{$row.trade_no|default=''}</div>
+            </div>
+        </div>
+        {/notempty}
+
+        {if condition="$row.status == 'audit' && $row.agent_status == 'audit'"}
+        <div class="hr-line"></div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">审核结果</label>
+            <div class="layui-input-block">
+                <input type="radio" name="state" value="pass" title="通过" checked />
+                <input type="radio" name="state" value="reject" title="驳回" />
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">原因说明</label>
+            <div class="layui-input-block">
+                <textarea name="reason" class="layui-textarea" placeholder="请输入原因说明"></textarea>
+            </div>
+        </div>
+
+        <div class="hr-line"></div>
+        <div class="layui-form-item text-center">
+            <button type="submit" class="layui-btn layui-btn-normal layui-btn-sm" lay-submit>确认</button>
+            <button type="reset" class="layui-btn layui-btn-primary layui-btn-sm">重置</button>
+        </div>
+        {else/}
+        <div class="layui-form-item {empty name='$row.audit_time' value='true'} hide {/empty}">
+            <label class="layui-form-label">初审时间：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{:date('Y-m-d H:i:s', $row.agent_audit_time)}</div>
+            </div>
+            <label class="layui-form-label">初审人员：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.agent_name|default=''}</div>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">初审状态：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.agent_status_text|default=''}</div>
+            </div>
+            <label class="layui-form-label">初审说明：</label>
+            <div class="layui-input-inline">
+                <div class="layui-form-mid">{$row.agent_reason|default=''}</div>
+            </div>
+        </div>
+            {neq name="row.status" value="audit"}
+            <div class="layui-form-item {empty name='$row.audit_time' value='true'} hide {/empty}">
+                <label class="layui-form-label">审核时间：</label>
+                <div class="layui-input-inline">
+                    <div class="layui-form-mid">{:date('Y-m-d H:i:s', $row.audit_time)}</div>
+                </div>
+                <label class="layui-form-label">审核人员：</label>
+                <div class="layui-input-inline">
+                    <div class="layui-form-mid">{$row.admin_name|default=''}</div>
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">原因说明：</label>
+                <div class="layui-input-block">
+                    <div class="layui-form-mid">{$row.reason|default=''}</div>
+                </div>
+            </div>
+            {/neq}
+        {/if}
+    </form>
+</div>
